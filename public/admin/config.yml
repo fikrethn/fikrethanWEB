@@ -1,0 +1,84 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+locale: "tr"
+
+collections:
+  - name: "settings"
+    label: "Site Ayarları"
+    files:
+      - file: "content/settings.json"
+        label: "Genel Ayarlar"
+        name: "settings"
+        fields:
+          - { label: "Hero Başlığı", name: "heroTitle", widget: "string" }
+          - { label: "Hero Açıklaması", name: "heroDescription", widget: "text" }
+          - { label: "Profil Görseli", name: "profileImage", widget: "image" }
+          - { label: "GitHub Linki", name: "github", widget: "string" }
+          - { label: "LinkedIn Linki", name: "linkedin", widget: "string" }
+          - { label: "Instagram Linki", name: "instagram", widget: "string" }
+          - { label: "Konum", name: "location", widget: "string", default: "Remote / Worldwide" }
+
+  - name: "about"
+    label: "Hakkımda"
+    files:
+      - file: "content/about.json"
+        label: "Whoami Bloğu"
+        name: "about"
+        fields:
+          - { label: "whoami Çıktısı", name: "whoami", widget: "text" }
+          - { label: "goals.txt İçeriği", name: "goals", widget: "text" }
+
+  - name: "journey"
+    label: "Yolculuk & Deneyim"
+    folder: "content/journey"
+    create: true
+    slug: "{{fields.date}}-{{slug}}"
+    fields:
+      - { label: "Tarih", name: "date", widget: "string" }
+      - { label: "Başlık", name: "title", widget: "string" }
+      - { label: "Açıklama", name: "description", widget: "text" }
+
+  - name: "skills"
+    label: "Yetenekler"
+    folder: "content/skills"
+    create: true
+    fields:
+      - { label: "İsim", name: "name", widget: "string" }
+      - label: "Kategori"
+        name: "category"
+        widget: "select"
+        options: ["Diller", "Frameworkler", "Geliştirici Araçları", "Teknolojiler"]
+
+  - name: "projects"
+    label: "Projeler"
+    folder: "content/projects"
+    create: true
+    fields:
+      - { label: "Başlık", name: "title", widget: "string" }
+      - { label: "Açıklama", name: "description", widget: "text" }
+      - { label: "Teknolojiler (virgülle ayır)", name: "tech", widget: "list" }
+      - { label: "GitHub Linki", name: "githubUrl", widget: "string", required: false }
+      - { label: "Canlı Demo Linki", name: "liveUrl", widget: "string", required: false }
+      - { label: "Görsel", name: "image", widget: "image", required: false }
+      - { label: "Öne Çıkan mı?", name: "featured", widget: "boolean", default: false }
+
+  - name: "certificates_events"
+    label: "Sertifikalar & Etkinlikler"
+    folder: "content/certificates-events"
+    create: true
+    fields:
+      - label: "Tür"
+        name: "type"
+        widget: "select"
+        options: ["Sertifika", "Etkinlik"]
+      - { label: "Başlık", name: "title", widget: "string" }
+      - { label: "Kurum/Organizasyon", name: "organization", widget: "string" }
+      - { label: "Tarih", name: "date", widget: "string" }
+      - { label: "Açıklama", name: "description", widget: "text", required: false }
+      - { label: "Görsel", name: "image", widget: "image", required: false }
+      - { label: "Link", name: "url", widget: "string", required: false }
