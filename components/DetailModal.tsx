@@ -95,7 +95,7 @@ export default function DetailModal({
               alt={data.title}
               fill
               sizes="(max-width: 768px) 100vw, 640px"
-              className="object-cover"
+              className="object-contain"
             />
             {data.images.length > 1 && (
               <>

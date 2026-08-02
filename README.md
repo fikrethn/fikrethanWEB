@@ -35,12 +35,14 @@ Tüm içerik `content/` klasöründe JSON ve Markdown dosyaları olarak tutulur:
 
 ```
 content/
-├── settings.json               # Hero metni, sosyal linkler, konum
+├── settings.json               # Hero metni, sosyal linkler, konum, iletişim formu kategorileri
 ├── about.json                  # whoami / goals.txt terminal metinleri
+├── categories/*.md              # Kategori kayıtları (isim + renk + emoji sembol)
 ├── journey/*.md                 # Yolculuk & deneyim kayıtları
 ├── skills/*.md                  # Yetenek kayıtları (isim + kategori)
 ├── projects/*.md                # Proje kayıtları
-└── certificates-events/*.md     # Sertifika & etkinlik kayıtları
+├── certificates-events/*.md     # Sertifika & etkinlik kayıtları
+└── featured/*.md                 # Ana sayfa kaydırıcısındaki öne çıkan içerikler
 ```
 
 Bu dosyalar doğrudan düzenlenebilir, ancak asıl kullanım şekli **`/admin`** panelidir.
@@ -60,19 +62,34 @@ CMS paneli `git-gateway` backend'i kullanır ve gerçek kimlik doğrulaması iç
 5. Kendinize Identity üzerinden bir davet gönderin, hesabınızı aktifleştirin.
 6. `https://siteniz.netlify.app/admin/` adresine gidip giriş yapın.
 
-Giriş yaptıktan sonra tüm koleksiyonlar (Site Ayarları, Hakkımda, Yolculuk, Yetenekler, Projeler, Sertifikalar & Etkinlikler) panelden düzenlenebilir. Kaydettiğiniz her değişiklik `main` branch'ine bir commit olarak düşer ve Netlify otomatik olarak yeniden build alır.
+Giriş yaptıktan sonra tüm koleksiyonlar (Site Ayarları, Hakkımda, Kategoriler, Yolculuk, Yetenekler, Projeler, Sertifikalar & Etkinlikler, Öne Çıkanlar) panelden düzenlenebilir. Kaydettiğiniz her değişiklik `main` branch'ine bir commit olarak düşer ve Netlify otomatik olarak yeniden build alır. Her koleksiyonun kayıt önizlemesi (sağdaki panel), sitede göründüğü haliyle aynı tasarımda gösterilir.
+
+### Kategoriler (proje/sertifika-etkinlik/yetenek etiketleme)
+
+`/admin` → **Kategoriler** → yeni bir kayıt oluşturup isim, renk (renk seçici) ve bir emoji sembol girin. Projeler, Sertifikalar & Etkinlikler ve Yetenekler formlarındaki "Kategori" alanı bu listeden arama yaparak seçim yapmanızı sağlar — filtre etiketleri ve rozetler otomatik olarak burada tanımladığınız renk/sembolle görünür. Bir kategoriyi silmek veya adını değiştirmek isterseniz buradan yapın; **not:** bir kategorinin adını değiştirmek, o kategoriyi daha önce seçmiş olan projelerde/kayıtlarda otomatik güncellenmez (Decap CMS'in ilişki alanı anlık bir kopya kaydeder) — o kayıtları da elle güncellemeniz gerekir.
 
 ### Yeni bir proje eklemek
 
-`/admin` → **Projeler** → "New Projeler" → başlık, açıklama, teknoloji etiketleri, GitHub/demo linkleri, görsel ve "Öne Çıkan mı?" alanlarını doldurup yayınlayın.
+`/admin` → **Projeler** → "New Projeler" → başlık, açıklama, teknoloji etiketleri, kategori (listeden seç), GitHub/demo linkleri, görseller ve "Öne Çıkan mı?" (proje kartında rozet gösterir) alanlarını doldurup yayınlayın.
 
 ### Yeni bir sertifika/etkinlik eklemek
 
-`/admin` → **Sertifikalar & Etkinlikler** → "New Sertifikalar & Etkinlikler" → Tür (Sertifika/Etkinlik), başlık, kurum, tarih, açıklama ve varsa link/görsel girin.
+`/admin` → **Sertifikalar & Etkinlikler** → "New Sertifikalar & Etkinlikler" → Tür (Sertifika/Etkinlik), başlık, kurum, tarih, açıklama, kategori ve varsa link/görseller girin.
 
 ### Yeni bir yetenek eklemek
 
-`/admin` → **Yetenekler** → "New Yetenekler" → isim ve kategori (Diller / Frameworkler / Geliştirici Araçları / Teknolojiler) seçin.
+`/admin` → **Yetenekler** → "New Yetenekler" → isim ve kategori (listeden seç) girin.
+
+### Ana sayfa kaydırıcısını (Öne Çıkanlar) yönetmek
+
+`/admin` → **Öne Çıkanlar (Ana Sayfa Kaydırıcısı)** → "New Öne Çıkanlar (Ana Sayfa Kaydırıcısı)" → önce **Sıra Numarası** girin (kaydırıcıdaki gösterim sırası, küçük sayı önce gelir), sonra **Tür**'ü seçin:
+
+- **Özel Paylaşım**: tamamen kendi başlık/açıklama/görsel/link'inizle bir kart oluşturun
+- **Sosyal Medya Linki**: platform (Instagram/LinkedIn/YouTube/Facebook/X/Diğer) + başlık/açıklama/görsel/link girin
+- **Mevcut Bir Proje**: "Proje Seç" alanından var olan bir projeyi seçin — başlık/açıklama/görsel/link otomatik o projeden çekilir
+- **Mevcut Bir Sertifika/Etkinlik**: "Sertifika/Etkinlik Seç" alanından var olan bir kaydı seçin — bilgiler otomatik çekilir
+
+Seçtiğiniz türe göre yalnızca ilgili alanları doldurmanız yeterli, diğerlerini boş bırakabilirsiniz.
 
 ## İletişim Formu (Formspree)
 

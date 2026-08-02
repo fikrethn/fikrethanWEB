@@ -5,8 +5,10 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Award, CalendarDays, Link as LinkIcon, Images } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
+import CategoryBadge from "@/components/CategoryBadge";
 import DetailModal, { type DetailModalData } from "@/components/DetailModal";
-import type { CertificateEventEntry } from "@/types/content";
+import { resolveCategoryStyle } from "@/lib/categoryStyle";
+import type { CategoryEntry, CertificateEventEntry } from "@/types/content";
 
 const TYPE_FILTERS = ["Tümü", "Sertifikalar", "Etkinlikler"] as const;
 type TypeFilter = (typeof TYPE_FILTERS)[number];
@@ -19,14 +21,16 @@ function matchesType(entry: CertificateEventEntry, filter: TypeFilter) {
 
 export default function CertificatesEvents({
   entries,
+  categories,
 }: {
   entries: CertificateEventEntry[];
+  categories: CategoryEntry[];
 }) {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("Tümü");
   const [categoryFilter, setCategoryFilter] = useState("Tümü");
   const [selected, setSelected] = useState<DetailModalData | null>(null);
 
-  const categories = useMemo(() => {
+  const categoryFilters = useMemo(() => {
     const unique = Array.from(new Set(entries.map((e) => e.category).filter(Boolean))) as string[];
     return ["Tümü", ...unique];
   }, [entries]);
@@ -72,21 +76,31 @@ export default function CertificatesEvents({
           ))}
         </div>
 
-        {categories.length > 2 && (
+        {categoryFilters.length > 2 && (
           <div className="mb-8 flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setCategoryFilter(cat)}
-                className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
-                  categoryFilter === cat
-                    ? "border-accent-cyan bg-accent-cyan/10 text-accent-cyan"
-                    : "border-editor-line text-ink-dim hover:border-accent-cyan/40 hover:text-accent-cyan"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categoryFilters.map((cat) => {
+              const style = resolveCategoryStyle(categories, cat === "Tümü" ? undefined : cat);
+              const active = categoryFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setCategoryFilter(cat)}
+                  className="rounded-full border px-3 py-1 font-mono text-[11px] transition-colors"
+                  style={
+                    active
+                      ? {
+                          borderColor: style.color,
+                          backgroundColor: `${style.color}1A`,
+                          color: style.color,
+                        }
+                      : { borderColor: "#E4E7F1", color: "#8A90A6" }
+                  }
+                >
+                  {cat !== "Tümü" && style.icon && <span className="mr-1">{style.icon}</span>}
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -103,7 +117,13 @@ export default function CertificatesEvents({
               >
                 {entry.images.length > 0 ? (
                   <div className="relative hidden h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-editor-line sm:block">
-                    <Image src={entry.images[0]} alt={entry.title} fill className="object-cover" />
+                    <Image
+                      src={entry.images[0]}
+                      alt={entry.title}
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
                     {entry.images.length > 1 && (
                       <span className="absolute bottom-0.5 right-0.5 flex items-center gap-0.5 rounded-full bg-editor-void/80 px-1 py-0.5 font-mono text-[9px] text-ink-muted">
                         <Images size={9} /> {entry.images.length}
@@ -128,9 +148,7 @@ export default function CertificatesEvents({
                       {entry.type}
                     </span>
                     {entry.category && (
-                      <span className="rounded-full bg-accent-purple/10 px-2 py-0.5 font-mono text-[10px] text-accent-purple-dim">
-                        {entry.category}
-                      </span>
+                      <CategoryBadge name={entry.category} categories={categories} />
                     )}
                     <span className="flex items-center gap-1 font-mono text-xs text-ink-dim">
                       <CalendarDays size={12} /> {entry.date}

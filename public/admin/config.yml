@@ -38,6 +38,22 @@ collections:
           - { label: "whoami Çıktısı", name: "whoami", widget: "text" }
           - { label: "goals.txt İçeriği", name: "goals", widget: "text" }
 
+  - name: "categories"
+    label: "Kategoriler"
+    folder: "content/categories"
+    create: true
+    fields:
+      - label: "İsim"
+        name: "name"
+        widget: "string"
+        hint: "Projeler, sertifikalar/etkinlikler ve yeteneklerde kullanılacak kategori adı"
+      - { label: "Renk", name: "color", widget: "color", default: "#7C5CFA" }
+      - label: "Sembol (emoji)"
+        name: "icon"
+        widget: "string"
+        required: false
+        hint: "Bir emoji girin, örn: 💻 🎮 🤖 🎓"
+
   - name: "journey"
     label: "Yolculuk & Deneyim"
     folder: "content/journey"
@@ -56,8 +72,12 @@ collections:
       - { label: "İsim", name: "name", widget: "string" }
       - label: "Kategori"
         name: "category"
-        widget: "select"
-        options: ["Diller", "Frameworkler", "Geliştirici Araçları", "Teknolojiler"]
+        widget: "relation"
+        collection: "categories"
+        search_fields: ["name"]
+        value_field: "name"
+        display_fields: ["name"]
+        hint: "Listede yoksa önce 'Kategoriler' bölümünden ekleyin"
 
   - name: "projects"
     label: "Projeler"
@@ -67,7 +87,15 @@ collections:
       - { label: "Başlık", name: "title", widget: "string" }
       - { label: "Açıklama", name: "description", widget: "text" }
       - { label: "Teknolojiler (virgülle ayır)", name: "tech", widget: "list" }
-      - { label: "Kategori", name: "category", widget: "string", required: false, hint: "Örn. Web, Oyun, Yapay Zeka — filtrede otomatik görünür" }
+      - label: "Kategori"
+        name: "category"
+        widget: "relation"
+        collection: "categories"
+        search_fields: ["name"]
+        value_field: "name"
+        display_fields: ["name"]
+        required: false
+        hint: "Listede yoksa önce 'Kategoriler' bölümünden ekleyin"
       - { label: "GitHub Linki", name: "githubUrl", widget: "string", required: false }
       - { label: "Canlı Demo Linki", name: "liveUrl", widget: "string", required: false }
       - label: "Görseller"
@@ -75,7 +103,7 @@ collections:
         widget: "list"
         required: false
         field: { label: "Görsel", name: "image", widget: "image" }
-      - { label: "Öne Çıkan mı?", name: "featured", widget: "boolean", default: false, hint: "Açık ise ana sayfadaki öne çıkanlar kaydırıcısında görünür" }
+      - { label: "Öne Çıkan mı?", name: "featured", widget: "boolean", default: false, hint: "Açık ise proje kartında 'Öne Çıkan' rozeti gösterilir" }
 
   - name: "certificates_events"
     label: "Sertifikalar & Etkinlikler"
@@ -90,11 +118,84 @@ collections:
       - { label: "Kurum/Organizasyon", name: "organization", widget: "string" }
       - { label: "Tarih", name: "date", widget: "string" }
       - { label: "Açıklama", name: "description", widget: "text", required: false }
-      - { label: "Kategori", name: "category", widget: "string", required: false, hint: "Örn. Sempozyum, Atölye, Yapay Zeka — filtrede otomatik görünür" }
+      - label: "Kategori"
+        name: "category"
+        widget: "relation"
+        collection: "categories"
+        search_fields: ["name"]
+        value_field: "name"
+        display_fields: ["name"]
+        required: false
+        hint: "Listede yoksa önce 'Kategoriler' bölümünden ekleyin"
       - label: "Görseller"
         name: "images"
         widget: "list"
         required: false
         field: { label: "Görsel", name: "image", widget: "image" }
       - { label: "Link", name: "url", widget: "string", required: false }
-      - { label: "Öne Çıkan mı?", name: "featured", widget: "boolean", default: false, hint: "Açık ise ana sayfadaki öne çıkanlar kaydırıcısında görünür" }
+
+  - name: "featured"
+    label: "Öne Çıkanlar (Ana Sayfa Kaydırıcısı)"
+    folder: "content/featured"
+    create: true
+    fields:
+      - label: "Sıra Numarası"
+        name: "order"
+        widget: "number"
+        default: 1
+        hint: "Kaydırıcıda görünme sırası — küçük sayı önce gelir"
+      - label: "Tür"
+        name: "type"
+        widget: "select"
+        default: "post"
+        options:
+          - { label: "Özel Paylaşım", value: "post" }
+          - { label: "Sosyal Medya Linki", value: "social" }
+          - { label: "Mevcut Bir Proje", value: "project" }
+          - { label: "Mevcut Bir Sertifika/Etkinlik", value: "event" }
+        hint: "'Özel Paylaşım' veya 'Sosyal Medya' seçtiyseniz aşağıdaki başlık/açıklama/görsel/link alanlarını doldurun. 'Mevcut Proje' veya 'Mevcut Sertifika/Etkinlik' seçtiyseniz sadece ilgili referans alanını seçmeniz yeterli, diğer bilgiler otomatik çekilir."
+      - label: "Başlık"
+        name: "title"
+        widget: "string"
+        required: false
+        hint: "Sadece Özel Paylaşım / Sosyal Medya için"
+      - label: "Açıklama"
+        name: "description"
+        widget: "text"
+        required: false
+        hint: "Sadece Özel Paylaşım / Sosyal Medya için"
+      - label: "Görseller"
+        name: "images"
+        widget: "list"
+        required: false
+        hint: "Sadece Özel Paylaşım / Sosyal Medya için"
+        field: { label: "Görsel", name: "image", widget: "image" }
+      - label: "Link"
+        name: "link"
+        widget: "string"
+        required: false
+        hint: "Sadece Özel Paylaşım / Sosyal Medya için — tıklanınca gidilecek adres"
+      - label: "Platform"
+        name: "platform"
+        widget: "select"
+        required: false
+        options: ["Instagram", "LinkedIn", "YouTube", "Facebook", "X", "Diğer"]
+        hint: "Sadece Sosyal Medya Linki için"
+      - label: "Proje Seç"
+        name: "projectRef"
+        widget: "relation"
+        collection: "projects"
+        search_fields: ["title"]
+        value_field: "title"
+        display_fields: ["title"]
+        required: false
+        hint: "Sadece 'Mevcut Bir Proje' türü için"
+      - label: "Sertifika/Etkinlik Seç"
+        name: "eventRef"
+        widget: "relation"
+        collection: "certificates_events"
+        search_fields: ["title"]
+        value_field: "title"
+        display_fields: ["title"]
+        required: false
+        hint: "Sadece 'Mevcut Bir Sertifika/Etkinlik' türü için"

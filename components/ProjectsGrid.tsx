@@ -6,14 +6,22 @@ import { motion } from "framer-motion";
 import { ExternalLink, Star, Images } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import SectionHeading from "@/components/SectionHeading";
+import CategoryBadge from "@/components/CategoryBadge";
 import DetailModal, { type DetailModalData } from "@/components/DetailModal";
-import type { ProjectEntry } from "@/types/content";
+import { resolveCategoryStyle } from "@/lib/categoryStyle";
+import type { CategoryEntry, ProjectEntry } from "@/types/content";
 
-export default function ProjectsGrid({ projects }: { projects: ProjectEntry[] }) {
+export default function ProjectsGrid({
+  projects,
+  categories,
+}: {
+  projects: ProjectEntry[];
+  categories: CategoryEntry[];
+}) {
   const [filter, setFilter] = useState("Tümü");
   const [selected, setSelected] = useState<DetailModalData | null>(null);
 
-  const categories = useMemo(() => {
+  const categoryFilters = useMemo(() => {
     const unique = Array.from(new Set(projects.map((p) => p.category).filter(Boolean))) as string[];
     return ["Tümü", ...unique];
   }, [projects]);
@@ -47,21 +55,31 @@ export default function ProjectsGrid({ projects }: { projects: ProjectEntry[] })
       <div className="mx-auto max-w-6xl">
         <SectionHeading index="04" title="Projelerim" />
 
-        {categories.length > 2 && (
+        {categoryFilters.length > 2 && (
           <div className="mb-8 flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setFilter(cat)}
-                className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors sm:text-sm ${
-                  filter === cat
-                    ? "border-accent-purple bg-accent-purple/10 text-accent-purple-dim"
-                    : "border-editor-border text-ink-muted hover:border-accent-cyan/50 hover:text-accent-cyan"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categoryFilters.map((cat) => {
+              const style = resolveCategoryStyle(categories, cat === "Tümü" ? undefined : cat);
+              const active = filter === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setFilter(cat)}
+                  className="rounded-full border px-4 py-1.5 font-mono text-xs transition-colors sm:text-sm"
+                  style={
+                    active
+                      ? {
+                          borderColor: style.color,
+                          backgroundColor: `${style.color}1A`,
+                          color: style.color,
+                        }
+                      : { borderColor: "#DDE1EE", color: "#5B6178" }
+                  }
+                >
+                  {cat !== "Tümü" && style.icon && <span className="mr-1">{style.icon}</span>}
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -111,9 +129,9 @@ export default function ProjectsGrid({ projects }: { projects: ProjectEntry[] })
                   </div>
 
                   {project.category && (
-                    <span className="mt-1 w-fit rounded bg-accent-purple/10 px-2 py-0.5 font-mono text-[10px] text-accent-purple-dim">
-                      {project.category}
-                    </span>
+                    <div className="mt-1">
+                      <CategoryBadge name={project.category} categories={categories} />
+                    </div>
                   )}
 
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">

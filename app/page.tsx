@@ -11,6 +11,7 @@ import {
   getSettings,
   getAbout,
   getJourney,
+  getCategories,
   getSkills,
   getProjects,
   getCertificatesEvents,
@@ -21,6 +22,7 @@ export default function Home() {
   const settings = getSettings();
   const about = getAbout();
   const journey = getJourney();
+  const categories = getCategories();
   const skills = getSkills();
   const projects = getProjects();
   const certificatesEvents = getCertificatesEvents();
@@ -33,9 +35,9 @@ export default function Home() {
         <FeaturedCarousel items={featuredItems} />
         <HeroAbout settings={settings} about={about} />
         <JourneyTimeline entries={journey} />
-        <SkillsSection skills={skills} />
-        <ProjectsGrid projects={projects} />
-        <CertificatesEvents entries={certificatesEvents} />
+        <SkillsSection skills={skills} categories={categories} />
+        <ProjectsGrid projects={projects} categories={categories} />
+        <CertificatesEvents entries={certificatesEvents} categories={categories} />
         <ContactForm location={settings.location} categories={settings.contactCategories} />
       </main>
       <Footer settings={settings} />

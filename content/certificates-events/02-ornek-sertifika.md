@@ -7,5 +7,4 @@ description: "Bu bir örnek sertifika kaydıdır. CMS panelinden bu kaydı düze
 category: ""
 images: []
 url: ""
-featured: false
 ---

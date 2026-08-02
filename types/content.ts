@@ -21,16 +21,17 @@ export interface JourneyEntry {
   description: string;
 }
 
-export type SkillCategory =
-  | "Diller"
-  | "Frameworkler"
-  | "Geliştirici Araçları"
-  | "Teknolojiler";
+export interface CategoryEntry {
+  slug: string;
+  name: string;
+  color: string;
+  icon: string;
+}
 
 export interface SkillEntry {
   slug: string;
   name: string;
-  category: SkillCategory;
+  category: string;
 }
 
 export interface ProjectEntry {
@@ -57,10 +58,9 @@ export interface CertificateEventEntry {
   category?: string;
   images: string[];
   url?: string;
-  featured: boolean;
 }
 
-export type FeaturedKind = "project" | "event";
+export type FeaturedKind = "post" | "social" | "project" | "event";
 
 export interface FeaturedItem {
   slug: string;

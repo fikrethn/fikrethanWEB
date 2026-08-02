@@ -5,10 +5,12 @@ import type {
   SiteSettings,
   AboutContent,
   JourneyEntry,
+  CategoryEntry,
   SkillEntry,
   ProjectEntry,
   CertificateEventEntry,
   FeaturedItem,
+  FeaturedKind,
 } from "@/types/content";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -23,6 +25,7 @@ function readMarkdownCollection<T>(
   return fs
     .readdirSync(dir)
     .filter((file) => file.endsWith(".md"))
+    .sort()
     .map((file) => {
       const slug = file.replace(/\.md$/, "");
       const raw = fs.readFileSync(path.join(dir, file), "utf-8");
@@ -57,11 +60,20 @@ export function getJourney(): JourneyEntry[] {
   return entries.sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
+export function getCategories(): CategoryEntry[] {
+  return readMarkdownCollection<CategoryEntry>("categories", (slug, data) => ({
+    slug,
+    name: String(data.name ?? ""),
+    color: String(data.color ?? "#7C5CFA"),
+    icon: String(data.icon ?? ""),
+  }));
+}
+
 export function getSkills(): SkillEntry[] {
   return readMarkdownCollection<SkillEntry>("skills", (slug, data) => ({
     slug,
     name: String(data.name ?? ""),
-    category: data.category as SkillEntry["category"],
+    category: String(data.category ?? ""),
   }));
 }
 
@@ -93,36 +105,74 @@ export function getCertificatesEvents(): CertificateEventEntry[] {
       category: data.category ? String(data.category) : undefined,
       images: toImages(data),
       url: data.url ? String(data.url) : undefined,
-      featured: Boolean(data.featured),
     })
   );
   return entries.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function getFeaturedItems(): FeaturedItem[] {
-  const projects = getProjects()
-    .filter((p) => p.featured)
-    .map<FeaturedItem>((p) => ({
-      slug: p.slug,
-      kind: "project",
-      title: p.title,
-      description: p.description,
-      image: p.images[0],
-      link: p.liveUrl || p.githubUrl,
-      badge: p.category || "Proje",
-    }));
+  const projects = getProjects();
+  const events = getCertificatesEvents();
 
-  const events = getCertificatesEvents()
-    .filter((e) => e.featured)
-    .map<FeaturedItem>((e) => ({
-      slug: e.slug,
-      kind: "event",
-      title: e.title,
-      description: e.description || e.organization,
-      image: e.images[0],
-      link: e.url,
-      badge: e.type,
-    }));
+  const entries = readMarkdownCollection<{ item: FeaturedItem; order: number } | null>(
+    "featured",
+    (slug, data) => {
+      const kind = String(data.type ?? "post") as FeaturedKind;
+      const images = toImages(data);
+      const order = Number(data.order ?? 0);
 
-  return [...projects, ...events];
+      if (kind === "project") {
+        const ref = projects.find((p) => p.title === data.projectRef);
+        if (!ref) return null;
+        return {
+          order,
+          item: {
+            slug,
+            kind,
+            title: ref.title,
+            description: ref.description,
+            image: ref.images[0],
+            link: ref.liveUrl || ref.githubUrl,
+            badge: ref.category || "Proje",
+          },
+        };
+      }
+
+      if (kind === "event") {
+        const ref = events.find((e) => e.title === data.eventRef);
+        if (!ref) return null;
+        return {
+          order,
+          item: {
+            slug,
+            kind,
+            title: ref.title,
+            description: ref.description || ref.organization,
+            image: ref.images[0],
+            link: ref.url,
+            badge: ref.category || ref.type,
+          },
+        };
+      }
+
+      // "post" (custom share) or "social" (external platform link)
+      return {
+        order,
+        item: {
+          slug,
+          kind,
+          title: String(data.title ?? ""),
+          description: String(data.description ?? ""),
+          image: images[0],
+          link: data.link ? String(data.link) : undefined,
+          badge: kind === "social" ? String(data.platform ?? "Paylaşım") : "Paylaşım",
+        },
+      };
+    }
+  );
+
+  return entries
+    .filter((e): e is { item: FeaturedItem; order: number } => e !== null)
+    .sort((a, b) => a.order - b.order)
+    .map((e) => e.item);
 }
