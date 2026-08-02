@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import AboutSection from "@/components/AboutSection";
+import FeaturedCarousel from "@/components/FeaturedCarousel";
+import HeroAbout from "@/components/HeroAbout";
 import JourneyTimeline from "@/components/JourneyTimeline";
 import SkillsSection from "@/components/SkillsSection";
 import ProjectsGrid from "@/components/ProjectsGrid";
@@ -14,6 +14,7 @@ import {
   getSkills,
   getProjects,
   getCertificatesEvents,
+  getFeaturedItems,
 } from "@/lib/getContent";
 
 export default function Home() {
@@ -23,18 +24,19 @@ export default function Home() {
   const skills = getSkills();
   const projects = getProjects();
   const certificatesEvents = getCertificatesEvents();
+  const featuredItems = getFeaturedItems();
 
   return (
     <>
       <Navbar />
       <main className="flex-1">
-        <Hero settings={settings} />
-        <AboutSection about={about} />
+        <FeaturedCarousel items={featuredItems} />
+        <HeroAbout settings={settings} about={about} />
         <JourneyTimeline entries={journey} />
         <SkillsSection skills={skills} />
         <ProjectsGrid projects={projects} />
         <CertificatesEvents entries={certificatesEvents} />
-        <ContactForm location={settings.location} />
+        <ContactForm location={settings.location} categories={settings.contactCategories} />
       </main>
       <Footer settings={settings} />
     </>

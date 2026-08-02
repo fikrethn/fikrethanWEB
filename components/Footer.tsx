@@ -1,3 +1,4 @@
+import { Cog } from "lucide-react";
 import { GithubIcon, LinkedinIcon, InstagramIcon } from "@/components/icons";
 import type { SiteSettings } from "@/types/content";
 
@@ -5,7 +6,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-editor-border bg-editor-void px-5 py-8">
+    <footer className="section-seam border-t border-editor-border bg-editor-void px-5 py-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 font-mono text-xs text-ink-dim sm:flex-row">
         <p>
           © {year} Fikrethan Cankurtaran{" "}
@@ -46,6 +47,13 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
               <InstagramIcon size={16} />
             </a>
           )}
+          <a
+            href="/admin/"
+            aria-label="Yönetim"
+            className="opacity-25 transition-opacity hover:opacity-70"
+          >
+            <Cog size={13} />
+          </a>
         </div>
       </div>
     </footer>

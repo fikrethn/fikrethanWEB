@@ -5,5 +5,11 @@
   "github": "https://github.com/fikrethn",
   "linkedin": "https://www.linkedin.com/in/fikrethan-cankurtaran-748898368/",
   "instagram": "https://www.instagram.com/fikrethn",
-  "location": "Remote / Worldwide"
+  "location": "Remote / Worldwide",
+  "contactCategories": [
+    "Genel Soru",
+    "İş Teklifi",
+    "Proje İşbirliği",
+    "Diğer"
+  ]
 }

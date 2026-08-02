@@ -10,26 +10,26 @@ const config: Config = {
     extend: {
       colors: {
         editor: {
-          void: "#0A0D14",
-          bg: "#10141E",
-          elevated: "#161B28",
-          card: "#1A1F2E",
-          line: "#242A3B",
-          border: "#2A3145",
+          void: "#FFFFFF",
+          bg: "#F5F6FB",
+          elevated: "#EEF0F8",
+          card: "#FFFFFF",
+          line: "#E4E7F1",
+          border: "#DDE1EE",
         },
         ink: {
-          DEFAULT: "#E7E9F4",
-          muted: "#9BA3BD",
-          dim: "#5B6280",
-          comment: "#525A72",
+          DEFAULT: "#1B1F2E",
+          muted: "#5B6178",
+          dim: "#8A90A6",
+          comment: "#A6ACC0",
         },
         accent: {
-          purple: "#B39CFF",
-          "purple-dim": "#8C74D6",
-          cyan: "#7FE3D4",
-          orange: "#F3A96E",
-          red: "#F17E90",
-          green: "#8FE29B",
+          purple: "#7C5CFA",
+          "purple-dim": "#6845E0",
+          cyan: "#0EA5A0",
+          orange: "#F59E0B",
+          red: "#EF4444",
+          green: "#22C55E",
         },
       },
       fontFamily: {
@@ -37,12 +37,12 @@ const config: Config = {
         mono: ["var(--font-mono)", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(179,156,255,0.15), 0 8px 30px -8px rgba(127,227,212,0.15)",
-        card: "0 4px 24px -8px rgba(0,0,0,0.5)",
+        glow: "0 0 0 1px rgba(124,92,250,0.15), 0 8px 30px -8px rgba(14,165,160,0.25)",
+        card: "0 2px 10px -2px rgba(30,34,54,0.06), 0 10px 30px -8px rgba(30,34,54,0.08)",
       },
       backgroundImage: {
         "grid-fade":
-          "linear-gradient(to bottom, transparent, rgba(10,13,20,1)), repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 32px), repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 32px)",
+          "linear-gradient(to bottom, transparent, rgba(255,255,255,1)), repeating-linear-gradient(0deg, rgba(27,31,46,0.05) 0px, rgba(27,31,46,0.05) 1px, transparent 1px, transparent 32px), repeating-linear-gradient(90deg, rgba(27,31,46,0.05) 0px, rgba(27,31,46,0.05) 1px, transparent 1px, transparent 32px)",
       },
       animation: {
         blink: "blink 1s steps(1) infinite",

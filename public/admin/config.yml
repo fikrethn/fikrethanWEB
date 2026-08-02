@@ -22,6 +22,11 @@ collections:
           - { label: "LinkedIn Linki", name: "linkedin", widget: "string" }
           - { label: "Instagram Linki", name: "instagram", widget: "string" }
           - { label: "Konum", name: "location", widget: "string", default: "Remote / Worldwide" }
+          - label: "İletişim Formu Kategorileri"
+            name: "contactCategories"
+            widget: "list"
+            hint: "İletişim formundaki 'Konu' açılır listesinde görünecek seçenekler"
+            field: { label: "Kategori", name: "category", widget: "string" }
 
   - name: "about"
     label: "Hakkımda"
@@ -62,10 +67,15 @@ collections:
       - { label: "Başlık", name: "title", widget: "string" }
       - { label: "Açıklama", name: "description", widget: "text" }
       - { label: "Teknolojiler (virgülle ayır)", name: "tech", widget: "list" }
+      - { label: "Kategori", name: "category", widget: "string", required: false, hint: "Örn. Web, Oyun, Yapay Zeka — filtrede otomatik görünür" }
       - { label: "GitHub Linki", name: "githubUrl", widget: "string", required: false }
       - { label: "Canlı Demo Linki", name: "liveUrl", widget: "string", required: false }
-      - { label: "Görsel", name: "image", widget: "image", required: false }
-      - { label: "Öne Çıkan mı?", name: "featured", widget: "boolean", default: false }
+      - label: "Görseller"
+        name: "images"
+        widget: "list"
+        required: false
+        field: { label: "Görsel", name: "image", widget: "image" }
+      - { label: "Öne Çıkan mı?", name: "featured", widget: "boolean", default: false, hint: "Açık ise ana sayfadaki öne çıkanlar kaydırıcısında görünür" }
 
   - name: "certificates_events"
     label: "Sertifikalar & Etkinlikler"
@@ -80,5 +90,11 @@ collections:
       - { label: "Kurum/Organizasyon", name: "organization", widget: "string" }
       - { label: "Tarih", name: "date", widget: "string" }
       - { label: "Açıklama", name: "description", widget: "text", required: false }
-      - { label: "Görsel", name: "image", widget: "image", required: false }
+      - { label: "Kategori", name: "category", widget: "string", required: false, hint: "Örn. Sempozyum, Atölye, Yapay Zeka — filtrede otomatik görünür" }
+      - label: "Görseller"
+        name: "images"
+        widget: "list"
+        required: false
+        field: { label: "Görsel", name: "image", widget: "image" }
       - { label: "Link", name: "url", widget: "string", required: false }
+      - { label: "Öne Çıkan mı?", name: "featured", widget: "boolean", default: false, hint: "Açık ise ana sayfadaki öne çıkanlar kaydırıcısında görünür" }

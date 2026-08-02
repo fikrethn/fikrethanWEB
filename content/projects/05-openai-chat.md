@@ -4,8 +4,9 @@ description: "OpenAI API'si kullanılarak Python ile geliştirilmiş, kullanıc�
 tech:
   - "Python"
   - "OpenAI API"
+category: "Yapay Zeka"
 githubUrl: "https://github.com/fikrethn/OpenAI-Basic-Chat-System"
 liveUrl: ""
-image: ""
+images: []
 featured: false
 ---

@@ -1,10 +1,11 @@
 ---
 title: "Harman"
-description: "TypeScript ile geliştirilen, modern web teknolojileri kullanılarak inşa edilmiş bir uygulama projesi."
+description: "Çiftçiler için geliştirilen detaylı tarla, ekim, hasat, sulama ve hava durumu takip projesi. Aktif olarak geliştirilmeye devam ediyor."
 tech:
   - "TypeScript"
+category: "Web"
 githubUrl: "https://github.com/fikrethn/Harman"
-liveUrl: ""
-image: ""
+liveUrl: "https://tarimci.netlify.app/"
+images: []
 featured: false
 ---

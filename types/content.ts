@@ -6,6 +6,7 @@ export interface SiteSettings {
   linkedin: string;
   instagram: string;
   location: string;
+  contactCategories: string[];
 }
 
 export interface AboutContent {
@@ -37,9 +38,10 @@ export interface ProjectEntry {
   title: string;
   description: string;
   tech: string[];
+  category?: string;
   githubUrl?: string;
   liveUrl?: string;
-  image?: string;
+  images: string[];
   featured: boolean;
 }
 
@@ -52,6 +54,20 @@ export interface CertificateEventEntry {
   organization: string;
   date: string;
   description?: string;
-  image?: string;
+  category?: string;
+  images: string[];
   url?: string;
+  featured: boolean;
+}
+
+export type FeaturedKind = "project" | "event";
+
+export interface FeaturedItem {
+  slug: string;
+  kind: FeaturedKind;
+  title: string;
+  description: string;
+  image?: string;
+  link?: string;
+  badge: string;
 }

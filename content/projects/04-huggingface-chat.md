@@ -4,8 +4,9 @@ description: "Hugging Face modelleri kullanılarak Python ile geliştirilmiş te
 tech:
   - "Python"
   - "Hugging Face"
+category: "Yapay Zeka"
 githubUrl: "https://github.com/fikrethn/HuggingFace-Basic-Chat-System"
 liveUrl: ""
-image: ""
+images: []
 featured: false
 ---

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
@@ -15,43 +15,29 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? "border-b border-editor-border bg-editor-void/90 backdrop-blur"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between rounded-2xl border border-editor-border bg-editor-void/80 px-4 py-2.5 shadow-card backdrop-blur-xl">
         <a
           href="#hero"
-          className="font-mono text-sm font-semibold text-ink sm:text-base"
+          className="flex items-center gap-2 font-mono text-sm font-semibold text-ink sm:text-base"
         >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-cyan opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-cyan" />
+          </span>
           <span className="text-accent-purple">~/</span>fikrethan
-          <span className="animate-blink text-accent-cyan">_</span>
         </a>
 
-        <ul className="hidden items-center gap-1 font-mono text-sm text-ink-muted md:flex">
-          {NAV_ITEMS.map((item, idx) => (
+        <ul className="hidden items-center gap-0.5 font-mono text-sm text-ink-muted md:flex">
+          {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className="group flex items-center gap-1 rounded-md px-3 py-2 transition-colors hover:text-accent-cyan"
+                className="flex items-center rounded-full px-3 py-1.5 transition-colors hover:bg-accent-purple/10 hover:text-accent-purple-dim"
               >
-                <span className="text-accent-purple/60 text-xs">
-                  {String(idx).padStart(2, "0")}
-                </span>
                 {item.label}
               </a>
             </li>
@@ -60,30 +46,27 @@ export default function Navbar() {
 
         <button
           aria-label="Menüyü aç/kapat"
-          className="text-ink md:hidden"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-ink transition-colors hover:bg-accent-purple/10 md:hidden"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </nav>
 
       {open && (
         <motion.ul
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          className="flex flex-col gap-1 border-t border-editor-border bg-editor-void px-5 pb-4 pt-2 font-mono text-sm text-ink-muted md:hidden"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}
+          className="mx-auto mt-2 flex max-w-5xl flex-col gap-0.5 rounded-2xl border border-editor-border bg-editor-void/95 p-2 font-mono text-sm text-ink-muted shadow-card backdrop-blur-xl md:hidden"
         >
-          {NAV_ITEMS.map((item, idx) => (
+          {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2 rounded-md px-2 py-2.5 hover:text-accent-cyan"
+                className="flex items-center rounded-xl px-3 py-2.5 transition-colors hover:bg-accent-purple/10 hover:text-accent-purple-dim"
               >
-                <span className="text-accent-purple/60 text-xs">
-                  {String(idx).padStart(2, "0")}
-                </span>
                 {item.label}
               </a>
             </li>

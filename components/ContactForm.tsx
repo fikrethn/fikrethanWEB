@@ -3,13 +3,19 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Send } from "lucide-react";
-import { SectionHeading } from "@/components/AboutSection";
+import SectionHeading from "@/components/SectionHeading";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/myyqbevr";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-export default function ContactForm({ location }: { location: string }) {
+export default function ContactForm({
+  location,
+  categories,
+}: {
+  location: string;
+  categories: string[];
+}) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -38,7 +44,7 @@ export default function ContactForm({ location }: { location: string }) {
   }
 
   return (
-    <section id="contact" className="bg-editor-void px-5 py-24">
+    <section id="contact" className="section-seam bg-editor-bg px-5 py-24">
       <div className="mx-auto max-w-2xl">
         <SectionHeading index="06" title="Bana Ulaşın" />
 
@@ -56,6 +62,28 @@ export default function ContactForm({ location }: { location: string }) {
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <Field label="Ad" name="name" type="text" required />
             <Field label="E-posta" name="email" type="email" required />
+            {categories.length > 0 && (
+              <div>
+                <label
+                  htmlFor="category"
+                  className="mb-2 block font-mono text-xs text-ink-muted"
+                >
+                  Konu
+                </label>
+                <select
+                  id="category"
+                  name="category"
+                  defaultValue={categories[0]}
+                  className="w-full rounded-lg border border-editor-line bg-editor-elevated px-4 py-3 font-mono text-sm text-ink outline-none transition-colors focus:border-accent-purple"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div>
               <label
                 htmlFor="message"

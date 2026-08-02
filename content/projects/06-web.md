@@ -5,8 +5,9 @@ tech:
   - "HTML"
   - "CSS"
   - "JavaScript"
+category: "Web"
 githubUrl: "https://github.com/fikrethn/WEB"
 liveUrl: ""
-image: ""
+images: []
 featured: false
 ---

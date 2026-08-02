@@ -5,8 +5,11 @@ tech:
   - "JavaScript"
   - "HTML"
   - "CSS"
+category: "Oyun"
 githubUrl: "https://github.com/fikrethn/vampirKoylu"
 liveUrl: ""
-image: ""
+images:
+  - "/images/uploads/project-placeholder-1.svg"
+  - "/images/uploads/project-placeholder-2.svg"
 featured: true
 ---

@@ -8,6 +8,7 @@ import type {
   SkillEntry,
   ProjectEntry,
   CertificateEventEntry,
+  FeaturedItem,
 } from "@/types/content";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -28,6 +29,12 @@ function readMarkdownCollection<T>(
       const { data } = matter(raw);
       return mapEntry(slug, data);
     });
+}
+
+function toImages(data: Record<string, unknown>): string[] {
+  if (Array.isArray(data.images)) return data.images.map(String).filter(Boolean);
+  if (typeof data.image === "string" && data.image) return [data.image];
+  return [];
 }
 
 export function getSettings(): SiteSettings {
@@ -64,9 +71,10 @@ export function getProjects(): ProjectEntry[] {
     title: String(data.title ?? ""),
     description: String(data.description ?? ""),
     tech: Array.isArray(data.tech) ? data.tech.map(String) : [],
+    category: data.category ? String(data.category) : undefined,
     githubUrl: data.githubUrl ? String(data.githubUrl) : undefined,
     liveUrl: data.liveUrl ? String(data.liveUrl) : undefined,
-    image: data.image ? String(data.image) : undefined,
+    images: toImages(data),
     featured: Boolean(data.featured),
   }));
   return entries.sort((a, b) => Number(b.featured) - Number(a.featured));
@@ -82,9 +90,39 @@ export function getCertificatesEvents(): CertificateEventEntry[] {
       organization: String(data.organization ?? ""),
       date: String(data.date ?? ""),
       description: data.description ? String(data.description) : undefined,
-      image: data.image ? String(data.image) : undefined,
+      category: data.category ? String(data.category) : undefined,
+      images: toImages(data),
       url: data.url ? String(data.url) : undefined,
+      featured: Boolean(data.featured),
     })
   );
   return entries.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getFeaturedItems(): FeaturedItem[] {
+  const projects = getProjects()
+    .filter((p) => p.featured)
+    .map<FeaturedItem>((p) => ({
+      slug: p.slug,
+      kind: "project",
+      title: p.title,
+      description: p.description,
+      image: p.images[0],
+      link: p.liveUrl || p.githubUrl,
+      badge: p.category || "Proje",
+    }));
+
+  const events = getCertificatesEvents()
+    .filter((e) => e.featured)
+    .map<FeaturedItem>((e) => ({
+      slug: e.slug,
+      kind: "event",
+      title: e.title,
+      description: e.description || e.organization,
+      image: e.images[0],
+      link: e.url,
+      badge: e.type,
+    }));
+
+  return [...projects, ...events];
 }

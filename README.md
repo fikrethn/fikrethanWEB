@@ -76,13 +76,13 @@ Giriş yaptıktan sonra tüm koleksiyonlar (Site Ayarları, Hakkımda, Yolculuk,
 
 ## İletişim Formu (Formspree)
 
-`components/ContactForm.tsx` içindeki `FORMSPREE_ENDPOINT` sabitini kendi Formspree form ID'niz ile değiştirin:
+`components/ContactForm.tsx` içindeki `FORMSPREE_ENDPOINT` zaten sizin Formspree formunuza bağlı:
 
 ```ts
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/myyqbevr";
 ```
 
-[formspree.io](https://formspree.io) üzerinden ücretsiz bir form oluşturup ID'yi buraya yapıştırmanız yeterli.
+Formu değiştirmeniz gerekirse [formspree.io](https://formspree.io) üzerinden yeni bir form oluşturup ID'yi buraya güncelleyin.
 
 ## Netlify Deploy Ayarları
 

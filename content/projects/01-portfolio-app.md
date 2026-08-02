@@ -5,8 +5,9 @@ tech:
   - "HTML"
   - "CSS"
   - "JavaScript"
+category: "Web"
 githubUrl: "https://github.com/fikrethn/Portfolio-App"
 liveUrl: ""
-image: ""
+images: []
 featured: true
 ---
